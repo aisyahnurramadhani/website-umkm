@@ -29,21 +29,41 @@
   </nav>
   </header>
   <main id="konten" class="page">
-    <h1>Produk Aisyah Cake</h1>
-    <p>Berbagai pilihan kue tradisional dengan rasa original maupun varian isian yang menarik.</p>
-    <section class="product-categories" aria-labelledby="kategori-title">
-      <h2 id="kategori-title">Kategori Produk</h2>
-      <ul class="category-list">
-        <li>Apem</li><li>Kamir</li><li>Kue Dongkal</li><li>Ogel Ogel</li>
-      </ul>
-    </section>
     <section class="product-prices" aria-labelledby="produk-title">
-      <h2 id="produk-title">Daftar Produk</h2>
+       <h1 id="produk-title">Pilihan Kue Tradisional</h1>
       <p class="product-intro">
         Pilih berbagai varian kue tradisional favorit dari Aisyah Cake.
       </p>
+      <!-- Filter kategori produk -->
+      <div class="product-filters" aria-label="Filter kategori produk">
+        <button type="button" class="filter-button is-active"
+          data-category="semua">
+          Semua
+        </button>
+        <button type="button" class="filter-button"
+          data-category="apem">
+          Apem
+        </button>
+        <button type="button" class="filter-button"
+          data-category="kamir">
+          Kamir
+        </button>
+        <button type="button" class="filter-button"
+          data-category="dongkal">
+          Dongkal
+        </button>
+        <button type="button" class="filter-button"
+          data-category="ogel-ogel">
+          Ogel Ogel
+        </button>
+      </div>
+      <!-- Ringkasan jumlah produk -->
+      <p id="product-summary" aria-live="polite">
+        Menampilkan semua produk.
+      </p>
+      <!-- Container produk -->
       <div id="produk-dinamis" class="product-grid">
-        <!-- produk ditampilkn melalui js -->
+        <!-- Produk ditampilkan melalui JavaScript -->
       </div>
     </section>
   </main>

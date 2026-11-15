@@ -693,3 +693,34 @@ fieldset {
     transform: none;
   }
 }
+
+
+/* FILTER KATEGORI PRODUK */
+.product-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+.filter-button {
+  padding: 9px 18px;
+  border: 1px solid var(--color-primary);
+  border-radius: 20px;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  cursor: pointer;
+  font: inherit;
+}
+.filter-button:hover,
+.filter-button.is-active {
+  background: var(--color-primary);
+  color: white;
+}
+
+/* EMPTY STATE */
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 30px 15px;
+  text-align: center;
+  color: var(--color-muted);
+}

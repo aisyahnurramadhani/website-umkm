@@ -1,6 +1,6 @@
 "use strict";
 
-//DATA PRODUK UMKM (ARRAY OF OBJECT)
+// DATA PRODUK UMKM (ARRAY OF OBJECT)
 const produkUMKM = [
   {
     nama: "Apem Original",
@@ -94,7 +94,7 @@ const produkUMKM = [
   }
 ];
 
-//FUNCTION FORMAT RUPIAH
+// FUNCTION FORMAT RUPIAH
 function formatRupiah(nilai) {
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
@@ -103,7 +103,7 @@ function formatRupiah(nilai) {
   }).format(nilai);
 }
 
-//FUNCTION STATUS STOK
+// FUNCTION STATUS STOK
 function statusStok(stok) {
   if (stok > 0) {
     return {
@@ -111,82 +111,150 @@ function statusStok(stok) {
       class: "stock-available"
     };
   }
-
   return {
     label: "Habis (0)",
     class: "stock-empty"
   };
 }
 
+// FUNCTION MEMBUAT ELEMEN PRODUK
+function buatElemenProduk(produk) {
+  const card = document.createElement("article");
+  card.className = "product-card";
 
-//FUNCTION MEMBUAT KARTU PRODUK
-function buatKartuProduk(produk) {
-  const stok = statusStok(produk.stok);
-
-  const labelProduk = produk.unggulan
+  // Label produk
+  const label = document.createElement("span");
+  label.className = "product-label";
+  label.textContent = produk.unggulan
     ? "Produk Unggulan"
     : "Produk Reguler";
+  card.append(label);
 
-  return `
-    <article class="product-card">
-      <span class="product-label">
-        ${labelProduk}
-      </span>
+  // Kategori produk
+  const category = document.createElement("p");
+  category.className = "product-category";
+  category.textContent = produk.kategori;
+  card.append(category);
 
-      <p class="product-category">
-        ${produk.kategori}
-      </p>
+  // Nama produk
+  const title = document.createElement("h3");
+  title.textContent = produk.nama;
+  card.append(title);
 
-      <h3>${produk.nama}</h3>
+  // Deskripsi produk
+  const description = document.createElement("p");
+  description.className = "product-description";
+  description.textContent = produk.deskripsi;
+  card.append(description);
 
-      <p class="product-description">
-        ${produk.deskripsi}
-      </p>
+  // Harga produk
+  const price = document.createElement("p");
+  price.className = "product-price";
+  price.textContent =
+    `${formatRupiah(produk.harga)} / ${produk.satuan}`;
+  card.append(price);
 
-      <p class="product-price">
-        ${formatRupiah(produk.harga)} / ${produk.satuan}
-      </p>
+  // Status stok
+  const stok = statusStok(produk.stok);
+  const stock = document.createElement("p");
+  stock.className = `product-stock ${stok.class}`;
+  stock.textContent = `Stok: ${stok.label}`;
+  card.append(stock);
 
-      <p class="product-stock ${stok.class}">
-        Stok: ${stok.label}
-      </p>
-    </article>
-  `;
+  return card;
 }
 
-
-//ARRAY METHOD FILTER
+// ARRAY METHOD FILTER
 const produkTersedia = produkUMKM.filter(
   (produk) => produk.stok > 0
 );
 
-//ARRAY METHOD FIND
+// ARRAY METHOD FIND
 const produkRekomendasi = produkUMKM.find(
   (produk) => produk.unggulan === true
 );
 
-//ARRAY METHOD MAP
-const daftarKartuProduk = produkTersedia.map(
-  (produk) => buatKartuProduk(produk)
+// DOM SELECTION
+const filterButtons = document.querySelectorAll(
+  ".filter-button"
+);
+const productSummary = document.querySelector(
+  "#product-summary"
+);
+const productContainer = document.querySelector(
+  "#produk-dinamis"
 );
 
-//RENDER PRODUK KE HTML
-function renderProduk() {
-  const container = document.querySelector(
-    "#produk-dinamis"
+// FUNCTION MENYESUAIKAN KATEGORI
+function ubahKategori(kategori) {
+  return kategori
+    .toLowerCase()
+    .replace(/^kue\s+/, "")
+    .replace(/\s+/g, "-");
+}
+
+// FUNCTION RENDER PRODUK 
+function renderProduk(kategoriAktif = "semua") {
+
+  // Guard target
+  if (!productContainer) {
+    console.warn("Container produk tidak ditemukan.");
+    return;
+  }
+
+  // Filter produk berdasarkan kategori
+  const produkDitampilkan = produkTersedia.filter(
+    (produk) => {
+      if (kategoriAktif === "semua") {
+        return true;
+      }
+      return ubahKategori(produk.kategori) === kategoriAktif;
+    }
   );
+  productContainer.replaceChildren();
 
-  if (!container) return;
+  // Empty state
+  if (produkDitampilkan.length === 0) {
+    const pesanKosong = document.createElement("p");
+    pesanKosong.className = "empty-state";
+    pesanKosong.textContent =
+      "Belum ada produk tersedia dalam kategori ini.";
+    productContainer.append(pesanKosong);
+  } else {
+    const daftarElemenProduk = produkDitampilkan.map(
+      (produk) => buatElemenProduk(produk)
+    );
+    productContainer.replaceChildren(...daftarElemenProduk);
+  }
 
-  container.innerHTML = daftarKartuProduk.join("");
-
+  // ringkasan jumlah produk
+  if (productSummary) {
+    productSummary.textContent =
+      `Menampilkan ${produkDitampilkan.length} dari ` +
+      `${produkTersedia.length} produk tersedia.`;
+  }
   console.log(
     "Jumlah produk ditampilkan:",
-    produkTersedia.length
+    produkDitampilkan.length
   );
 }
 
-//FOREACH
+// EVENT LISTENER FILTER
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const kategori = button.dataset.category;
+    filterButtons.forEach((tombol) => {
+      tombol.classList.remove("is-active");
+      tombol.setAttribute("aria-pressed", "false");
+    });
+    button.classList.add("is-active");
+    button.setAttribute("aria-pressed", "true");
+    // Menampilkan sesuai kategori
+    renderProduk(kategori);
+  });
+});
+
+// FOREACH
 produkTersedia.forEach((produk, index) => {
   console.log(
     `Produk ${index + 1}:`,
@@ -195,8 +263,7 @@ produkTersedia.forEach((produk, index) => {
   );
 });
 
-
-//PENGUJIAN DAN DEBUGGING
+// PENGUJIAN DAN DEBUGGING
 console.log("=== DATA SELURUH PRODUK ===");
 console.table(produkUMKM);
 
@@ -214,9 +281,8 @@ console.log(statusStok(10));
 console.log(statusStok(0));
 console.log(statusStok(5));
 
-console.log("=== UJI KARTU PRODUK ===");
-console.log(buatKartuProduk(produkUMKM[0]));
+console.log("=== UJI ELEMEN PRODUK ===");
+console.log(buatElemenProduk(produkUMKM[0]));
 
-
-//JALANKAN RENDER
+// JALANKAN RENDER
 renderProduk();
