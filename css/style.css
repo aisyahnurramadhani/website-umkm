@@ -724,3 +724,110 @@ fieldset {
   text-align: center;
   color: var(--color-muted);
 }
+
+
+/* INPUT INVALID */
+#form-kontak input[aria-invalid="true"],
+#form-kontak select[aria-invalid="true"],
+#form-kontak textarea[aria-invalid="true"] {
+  border: 1px solid var(--color-danger);
+  background-color: var(--color-danger-soft);
+}
+
+/* INPUT VALID */
+#form-kontak input[aria-invalid="false"],
+#form-kontak select[aria-invalid="false"],
+#form-kontak textarea[aria-invalid="false"] {
+  border-color: var(--color-success);
+}
+
+/* PESAN ERROR */
+.field-error {
+  display: block;
+  min-height: 0;
+  margin-top: 5px;
+  color: var(--color-danger);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.field-error:not(:empty) {
+  margin-bottom: 8px;
+}
+
+/* FIELDSET INVALID */
+#form-kontak fieldset[aria-invalid="true"] {
+  border: 1px solid var(--color-danger);
+  background-color: var(--color-danger-soft);
+}
+
+/* PREVIEW BERHASIL */
+#preview-form.status-success {
+  padding: var(--space-3);
+  color: var(--color-success);
+  background-color: var(--color-success-soft);
+  border: 2px solid var(--color-success);
+  border-radius: var(--radius-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* PREVIEW ERROR */
+#preview-form.status-danger {
+  padding: var(--space-3);
+  color: var(--color-danger);
+  background-color: var(--color-danger-soft);
+  border: 2px solid var(--color-danger);
+  border-radius: var(--radius-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* TRANSISI STATUS */
+#preview-form {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* FOKUS INPUT INVALID */
+#form-kontak input[aria-invalid="true"]:focus-visible,
+#form-kontak select[aria-invalid="true"]:focus-visible,
+#form-kontak textarea[aria-invalid="true"]:focus-visible {
+  outline: 3px solid var(--color-danger);
+  outline-offset: 2px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 40rem) {
+  .field-error {
+    font-size: 0.8rem;
+  }
+
+  #preview-form {
+    font-size: 0.9rem;
+  }
+}
+
+
+/* CHECKBOX PERSETUJUAN */
+#form-kontak input[type="checkbox"] {
+  width: auto;
+  min-height: auto;
+  margin-right: 8px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+#form-kontak input[type="checkbox"][aria-invalid="true"] {
+  outline: 2px solid var(--color-danger);
+  outline-offset: 3px;
+}
+
+#form-kontak .choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  line-height: 1.6;
+}
