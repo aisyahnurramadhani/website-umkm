@@ -725,6 +725,12 @@ fieldset {
   color: var(--color-muted);
 }
 
+.loading-state {
+  font-style: italic;
+}
+.error-state {
+  color: var(--color-danger);
+}
 
 /* INPUT INVALID */
 #form-kontak input[aria-invalid="true"],

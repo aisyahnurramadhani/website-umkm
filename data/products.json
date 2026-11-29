@@ -1,0 +1,112 @@
+[
+  {
+    "id": "PRD001",
+    "nama": "Apem Original",
+    "kategori": "Apem",
+    "harga": 3000,
+    "satuan": "pcs",
+    "stok": 20,
+    "unggulan": true,
+    "deskripsi": "Apem dengan rasa original.",
+    "gambar": "assets/images/apem.jpg"
+  },
+  {
+    "id": "PRD002",
+    "nama": "Apem Isi Matcha",
+    "kategori": "Apem",
+    "harga": 4000,
+    "satuan": "pcs",
+    "stok": 0,
+    "unggulan": false,
+    "deskripsi": "Apem dengan isian matcha.",
+    "gambar": "assets/images/apem.jpg"
+  },
+  {
+    "id": "PRD003",
+    "nama": "Apem Isi Selai Nanas",
+    "kategori": "Apem",
+    "harga": 4000,
+    "satuan": "pcs",
+    "stok": 10,
+    "unggulan": false,
+    "deskripsi": "Apem dengan isian selai nanas.",
+    "gambar": "assets/images/apem.jpg"
+  },
+  {
+    "id": "PRD004",
+    "nama": "Kamir Original",
+    "kategori": "Kamir",
+    "harga": 3000,
+    "satuan": "pcs",
+    "stok": 15,
+    "unggulan": false,
+    "deskripsi": "Kamir dengan rasa original.",
+    "gambar": "assets/images/kamirpmlg.jpg"
+  },
+  {
+    "id": "PRD005",
+    "nama": "Kamir Isi Khunafa",
+    "kategori": "Kamir",
+    "harga": 5000,
+    "satuan": "pcs",
+    "stok": 15,
+    "unggulan": true,
+    "deskripsi": "Kamir dengan isian khunafa.",
+    "gambar": "assets/images/kamirpmlg.jpg"
+  },
+  {
+    "id": "PRD006",
+    "nama": "Kamir Isi Matcha",
+    "kategori": "Kamir",
+    "harga": 4500,
+    "satuan": "pcs",
+    "stok": 8,
+    "unggulan": false,
+    "deskripsi": "Kamir dengan isian matcha.",
+    "gambar": "assets/images/kamirpmlg.jpg"
+  },
+  {
+    "id": "PRD007",
+    "nama": "Kamir Isi Selai Nanas",
+    "kategori": "Kamir",
+    "harga": 3500,
+    "satuan": "pcs",
+    "stok": 10,
+    "unggulan": false,
+    "deskripsi": "Kamir dengan isian selai nanas.",
+    "gambar": "assets/images/kamirpmlg.jpg"
+  },
+  {
+    "id": "PRD008",
+    "nama": "Kue Dongkal Original",
+    "kategori": "Kue Dongkal",
+    "harga": 10000,
+    "satuan": "box",
+    "stok": 5,
+    "unggulan": true,
+    "deskripsi": "Kue dongkal tradisional.",
+    "gambar": "assets/images/dongkal.jpeg"
+  },
+  {
+    "id": "PRD009",
+    "nama": "Kue Dongkal Pandan",
+    "kategori": "Kue Dongkal",
+    "harga": 12000,
+    "satuan": "box",
+    "stok": 10,
+    "unggulan": false,
+    "deskripsi": "Kue dongkal dengan aroma pandan.",
+    "gambar": "assets/images/dongkal.jpeg"
+  },
+  {
+    "id": "PRD010",
+    "nama": "Ogel Ogel Original",
+    "kategori": "Ogel Ogel",
+    "harga": 10000,
+    "satuan": "box",
+    "stok": 0,
+    "unggulan": false,
+    "deskripsi": "Ogel ogel dengan rasa original.",
+    "gambar": "assets/images/ogel.jpg"
+  }
+]
