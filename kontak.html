@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,13 +23,8 @@
 
       <a class="brand" href="index.html">Aisyah Cake</a>
 
-      <button
-        class="nav-toggle"
-        type="button"
-        aria-label="Buka menu navigasi"
-        aria-expanded="false"
-        aria-controls="nav-menu"
-      >
+      <button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false"
+        aria-controls="nav-menu">
         <span></span>
         <span></span>
         <span></span>
@@ -52,20 +47,42 @@
       Silakan kirim pertanyaan tentang produk, pesanan,
       atau kerja sama.
     </p>
+    <section class="service-hours" aria-labelledby="jam-title">
+      <h2 id="jam-title">Jam Layanan</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <caption>Jam layanan Aisyah Cake (WIB)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Hari</th>
+              <th scope="col">Jam</th>
+              <th scope="col">Keterangan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Senin–Sabtu</th>
+              <td>09.00–21.00</td>
+              <td>Melayani pertanyaan produk dan pemesanan</td>
+            </tr>
+            <tr>
+              <th scope="row">Minggu</th>
+              <td>–</td>
+              <td>Tidak ada layanan</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <h2>Form Kontak</h2>
     <form id="form-kontak" action="#" method="post" novalidate>
 
       <div class="field">
         <label for="nama">Nama lengkap</label>
 
-        <input
-          id="nama"
-          name="nama"
-          type="text"
-          autocomplete="name"
-          required
-          minlength="3"
-          aria-describedby="nama-error"
-        >
+        <input id="nama" name="nama" type="text" autocomplete="name" required minlength="3"
+          aria-describedby="nama-error">
 
         <small id="nama-error" class="field-error"></small>
       </div>
@@ -73,14 +90,7 @@
       <div class="field">
         <label for="email">Email</label>
 
-        <input
-          id="email"
-          name="email"
-          type="email"
-          autocomplete="email"
-          required
-          aria-describedby="email-error"
-        >
+        <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
 
         <small id="email-error" class="field-error"></small>
       </div>
@@ -88,16 +98,8 @@
       <div class="field">
         <label for="whatsapp">Nomor WhatsApp</label>
 
-        <input
-          id="whatsapp"
-          name="whatsapp"
-          type="tel"
-          autocomplete="tel"
-          placeholder="08xxxxxxxxxx"
-          pattern="08[0-9]{8,11}"
-          required
-          aria-describedby="whatsapp-error"
-        >
+        <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"
+          pattern="08[0-9]{8,11}" required aria-describedby="whatsapp-error">
 
         <small id="whatsapp-error" class="field-error"></small>
       </div>
@@ -105,12 +107,7 @@
       <div class="field">
         <label for="paket">Produk yang diminati</label>
 
-        <select
-          id="paket"
-          name="paket"
-          required
-          aria-describedby="paket-error"
-        >
+        <select id="paket" name="paket" required aria-describedby="paket-error">
           <option value="">Pilih produk</option>
           <option value="kue apem">Kue Apem</option>
           <option value="kue dongkal">Kue Dongkal</option>
@@ -120,75 +117,43 @@
 
         <small id="paket-error" class="field-error"></small>
       </div>
-      
-      <fieldset
-        id="waktu-group"
-        aria-describedby="waktu-error"
-      >
+
+      <fieldset id="waktu-group" aria-describedby="waktu-error">
         <legend>Waktu yang nyaman untuk dihubungi</legend>
 
         <label class="choice">
-          <input
-            type="radio"
-            name="waktu"
-            value="pagi"
-            required
-          >
+          <input type="radio" name="waktu" value="pagi" required>
           Pagi (08.00–11.00)
         </label>
 
         <label class="choice">
-          <input
-            type="radio"
-            name="waktu"
-            value="siang"
-          >
+          <input type="radio" name="waktu" value="siang">
           Siang (12.00–15.00)
         </label>
 
         <label class="choice">
-          <input
-            type="radio"
-            name="waktu"
-            value="sore"
-          >
+          <input type="radio" name="waktu" value="sore">
           Sore (16.00–18.00)
         </label>
 
         <small id="waktu-error" class="field-error"></small>
       </fieldset>
 
-      <fieldset
-        id="topik-group"
-        aria-describedby="topik-error"
-      >
+      <fieldset id="topik-group" aria-describedby="topik-error">
         <legend>Topik pertanyaan</legend>
 
         <label class="choice">
-          <input
-            type="radio"
-            name="topik"
-            value="produk"
-            required
-          >
+          <input type="radio" name="topik" value="produk" required>
           Informasi produk
         </label>
 
         <label class="choice">
-          <input
-            type="radio"
-            name="topik"
-            value="pesanan"
-          >
+          <input type="radio" name="topik" value="pesanan">
           Status pesanan
         </label>
 
         <label class="choice">
-          <input
-            type="radio"
-            name="topik"
-            value="kerja-sama"
-          >
+          <input type="radio" name="topik" value="kerja-sama">
           Kerja sama
         </label>
 
@@ -197,28 +162,14 @@
 
       <div class="field field-wide">
         <label for="pesan">Pesan</label>
-        <textarea
-          id="pesan"
-          name="pesan"
-          rows="5"
-          required
-          minlength="10"
-          aria-describedby="pesan-error"
-        ></textarea>
+        <textarea id="pesan" name="pesan" rows="5" required minlength="10" aria-describedby="pesan-error"></textarea>
 
         <small id="pesan-error" class="field-error"></small>
       </div>
 
       <div class="field field-wide">
         <label class="choice" for="setuju">
-          <input
-            type="checkbox"
-            id="setuju"
-            name="setuju"
-            value="ya"
-            required
-            aria-describedby="setuju-error"
-          >
+          <input type="checkbox" id="setuju" name="setuju" value="ya" required aria-describedby="setuju-error">
           Saya menyetujui bahwa data yang saya kirimkan
           digunakan untuk keperluan komunikasi dan pelayanan
           Aisyah Cake.
@@ -232,10 +183,7 @@
     </form>
 
     <!-- PREVIEW DATA -->
-    <section
-      class="contact-preview"
-      aria-labelledby="preview-title"
-    >
+    <section class="contact-preview" aria-labelledby="preview-title">
       <h2 id="preview-title">Preview Data</h2>
       <pre id="preview-form" aria-live="polite" aria-atomic="true">Data form akan muncul setelah tombol dikirim.</pre>
     </section>
@@ -246,4 +194,5 @@
   </footer>
 
 </body>
+
 </html>

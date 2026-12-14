@@ -2,7 +2,11 @@
 const form = document.querySelector("#form-kontak");
 const preview = document.querySelector("#preview-form");
 
-const storageKey = "dataKontakAisyahCake";
+try {
+  localStorage.removeItem("dataKontakAisyahCake");
+} catch (error) {
+  console.warn("Storage tidak dapat diakses:", error.message);
+}
 
 if (form && preview) {
 
@@ -187,70 +191,78 @@ if (form && preview) {
     preview.classList.add("status-success");
   }
 
-  // MENYIMPAN DATA KE LOCAL STORAGE
-  function saveData(data) {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(data));
+// VALIDASI SATU FIELD saat pengguna berpindah field
+  function validateField(name) {
+    // Radio waktu dan topik
+    if (name === "waktu" || name === "topik") {
+      const selected = form.querySelector(`input[name="${name}"]:checked`);
 
-      console.log("Data berhasil disimpan ke Local Storage.");
-      console.log(JSON.parse(localStorage.getItem(storageKey)));
-
-    } catch (error) {
-      console.error("Data gagal disimpan:", error);
-    }
-  }
-
-  // MEMUAT DATA DARI LOCAL STORAGE
-  function loadData() {
-    try {
-      const savedData = localStorage.getItem(storageKey);
-
-      if (!savedData) return;
-
-      const data = JSON.parse(savedData);
-
-      if (
-        data &&
-        data.nama &&
-        data.email &&
-        data.whatsapp &&
-        data.paket &&
-        data.waktu &&
-        data.topik &&
-        data.pesan &&
-        data.setuju === "Disetujui"
-      ) {
-        showPreview(data);
+      if (!selected) {
+        showError(
+          name,
+          name === "waktu"
+            ? "Pilih waktu yang nyaman untuk dihubungi."
+            : "Pilih topik pertanyaan."
+        );
+        return false;
       }
 
-    } catch (error) {
-      console.error("Data tersimpan tidak dapat dibaca:", error);
+      clearError(name);
+      return true;
     }
+
+    // Field lain, termasuk checkbox
+    const field = getField(name);
+
+    if (!field.checkValidity()) {
+      showError(name, getValidationMessage(field, name));
+      return false;
+    }
+
+    clearError(name);
+    return true;
   }
 
   // EVENT LISTENER INPUT BIASA
   ["nama", "email", "whatsapp", "paket", "pesan"].forEach((name) => {
     const field = getField(name);
 
-    field.addEventListener("input", () => clearError(name));
-    field.addEventListener("change", () => clearError(name));
+    // Saat pindah ke field lain langsung diperiksa
+    field.addEventListener("blur", () => validateField(name));
+
+    // Saat mengetik: jika sebelumnya salah, perbarui pesan sampai benar
+    field.addEventListener("input", () => {
+      if (field.getAttribute("aria-invalid") === "true") {
+        validateField(name);
+      }
+    });
+
+    // Select berubah lewat pilihan (change)
+    field.addEventListener("change", () => validateField(name));
   });
 
   // Event listener radio
   ["waktu", "topik"].forEach((name) => {
+    const group = document.querySelector(`#${name}-group`);
     const radios = form.querySelectorAll(`input[name="${name}"]`);
 
     radios.forEach((radio) => {
-      radio.addEventListener("change", () => clearError(name));
+       radio.addEventListener("change", () => validateField(name));
+    });
+
+    // Fokus meninggalkan seluruh grup tanpa memilih
+    group.addEventListener("focusout", (event) => {
+      if (!group.contains(event.relatedTarget)) {
+        validateField(name);
+      }
     });
   });
 
   // Event listener checkbox
   const checkboxSetuju = getField("setuju");
 
-  checkboxSetuju.addEventListener("change", () => {
-    clearError("setuju");
-  });
+  checkboxSetuju.addEventListener("change", () => validateField("setuju"));
+  checkboxSetuju.addEventListener("blur", () => validateField("setuju"));
 
   // PROSES SUBMIT FORM
   form.addEventListener("submit", (event) => {
@@ -284,9 +296,6 @@ if (form && preview) {
     const data = getFormData();
 
     showPreview(data);
-    saveData(data);
   });
 
-  // MEMUAT DATA SAAT HALAMAN DIBUKA
-  loadData();
 }

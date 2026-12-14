@@ -381,15 +381,7 @@ button:hover {
   margin-bottom: var(--space-4);
   color: var(--color-muted);
 }
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(100%, 220px), 1fr)
-  );
-  gap: var(--space-4);
-  margin-top: var(--space-4);
-}
+
 .product-category {
   margin: 0;
   color: var(--color-muted);
@@ -816,8 +808,7 @@ fieldset {
   }
 }
 
-
-/* CHECKBOX PERSETUJUAN */
+/* CHECKBOX */
 #form-kontak input[type="checkbox"] {
   width: auto;
   min-height: auto;
@@ -836,4 +827,81 @@ fieldset {
   align-items: flex-start;
   gap: 6px;
   line-height: 1.6;
+}
+
+/* KATALOG DAN ALAT FILTER */
+.catalog-tools {
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.catalog-tools .form-label {
+  font-weight: 700;
+}
+.catalog-tools .form-control:focus,
+.catalog-tools .form-select:focus {
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 .2rem rgb(29 78 216 / 25%);
+}
+#product-summary:focus {
+  outline: none;
+}
+
+/* KARTU PRODUK */
+.product-card.h-100 {
+  height: 100%;
+}
+.fav-button {
+  align-self: flex-start;
+  color: var(--color-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-primary);
+}
+.fav-button:hover {
+  color: var(--color-surface);
+  background: var(--color-primary);
+}
+.fav-button[aria-pressed="true"] {
+  color: var(--color-text);
+  background: #fef3c7;
+  border-color: var(--color-accent);
+}
+.filter-button[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+/* TABEL DATA */
+.price-summary,
+.service-hours {
+  margin-block: var(--space-5);
+}
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.data-table {
+  width: 100%;
+  min-width: 30rem;
+  border-collapse: collapse;
+  background: var(--color-surface);
+}
+.data-table caption {
+  padding: var(--space-2) 0;
+  color: var(--color-muted);
+  text-align: left;
+}
+.data-table th,
+.data-table td {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  border: 1px solid var(--color-border);
+}
+.data-table thead th {
+  color: var(--color-surface);
+  background: var(--color-primary);
+}
+.data-table tbody th {
+  background: #fff3e6;
 }

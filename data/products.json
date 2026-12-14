@@ -8,7 +8,7 @@
     "stok": 20,
     "unggulan": true,
     "deskripsi": "Apem dengan rasa original.",
-    "gambar": "assets/images/apem.jpg"
+    "gambar": "assets/images/apemori.jpeg"
   },
   {
     "id": "PRD002",
@@ -19,7 +19,7 @@
     "stok": 0,
     "unggulan": false,
     "deskripsi": "Apem dengan isian matcha.",
-    "gambar": "assets/images/apem.jpg"
+    "gambar": "assets/images/apemmatcha.jpeg"
   },
   {
     "id": "PRD003",
@@ -30,7 +30,7 @@
     "stok": 10,
     "unggulan": false,
     "deskripsi": "Apem dengan isian selai nanas.",
-    "gambar": "assets/images/apem.jpg"
+    "gambar": "assets/images/apemnanas.jpeg"
   },
   {
     "id": "PRD004",
@@ -41,7 +41,7 @@
     "stok": 15,
     "unggulan": false,
     "deskripsi": "Kamir dengan rasa original.",
-    "gambar": "assets/images/kamirpmlg.jpg"
+    "gambar": "assets/images/kamirori.jpeg"
   },
   {
     "id": "PRD005",
@@ -52,7 +52,7 @@
     "stok": 15,
     "unggulan": true,
     "deskripsi": "Kamir dengan isian khunafa.",
-    "gambar": "assets/images/kamirpmlg.jpg"
+    "gambar": "assets/images/kamirkhunafa.jpeg"
   },
   {
     "id": "PRD006",
@@ -63,7 +63,7 @@
     "stok": 8,
     "unggulan": false,
     "deskripsi": "Kamir dengan isian matcha.",
-    "gambar": "assets/images/kamirpmlg.jpg"
+    "gambar": "assets/images/kamirmatcha.jpeg"
   },
   {
     "id": "PRD007",
@@ -74,7 +74,7 @@
     "stok": 10,
     "unggulan": false,
     "deskripsi": "Kamir dengan isian selai nanas.",
-    "gambar": "assets/images/kamirpmlg.jpg"
+    "gambar": "assets/images/kamirnanas.jpeg"
   },
   {
     "id": "PRD008",
@@ -85,7 +85,7 @@
     "stok": 5,
     "unggulan": true,
     "deskripsi": "Kue dongkal tradisional.",
-    "gambar": "assets/images/dongkal.jpeg"
+    "gambar": "assets/images/dongkalori.jpeg"
   },
   {
     "id": "PRD009",
@@ -96,7 +96,7 @@
     "stok": 10,
     "unggulan": false,
     "deskripsi": "Kue dongkal dengan aroma pandan.",
-    "gambar": "assets/images/dongkal.jpeg"
+    "gambar": "assets/images/dongkalpandan.jpeg"
   },
   {
     "id": "PRD010",
