@@ -1,8 +1,9 @@
 # Aisyah Cake — Website UMKM Kue Tradisional Pemalang
 Proyek akhir (UAS) Pemrograman Web 1. Website frontend statis untuk UMKM Aisyah Cake yang menjual kue khas Pemalang: apem, kamir, dongkal, dan ogel-ogel.
 
-- Repository: https://github.com/aisyahnurramadhani/website-umkm
+- Repository: https://github.com/aisyahnurramadhani/website-umkm/commit/63cb771ea80a795c017180278dd7449fccc8c285
 - Live URL (GitHub Pages): https://aisyahnurramadhani.github.io/website-umkm/
+- commit hash : 63cb771
 
 ## Target Pengguna dan Tujuan
 Pelanggan yang ingin melihat varian kue, membandingkan harga, memeriksa ketersediaan, menyimpan kue favorit, dan menghubungi penjual.
